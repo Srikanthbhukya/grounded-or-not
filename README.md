@@ -8,7 +8,7 @@ The review is a human aid, not an automatic approval system. A matching policy q
 
 The included policy is fictional. Google says Gemini API Free-tier prompts and outputs may be used to improve Google products. Do not send confidential company policies, internal documents, or personal customer data with a Free-tier key. Use public or synthetic data for this demo. See [Gemini pricing and data use](https://ai.google.dev/gemini-api/docs/pricing).
 
-The key is read from `GEMINI_API_KEY`; it is never stored in this repository or passed to browser JavaScript. Google documents this environment-variable setup in its [Gemini quick start](https://ai.google.dev/gemini-api/docs/get-started). The default model is `gemini-3.5-flash-lite`, a cost-efficient model for simple processing; the model can be changed with `GEMINI_MODEL` or in the app.
+The key is read from `GEMINI_API_KEY` in your local environment or from Streamlit app secrets when hosted; it is never stored in this repository or passed to browser JavaScript. Google documents this environment-variable setup in its [Gemini quick start](https://ai.google.dev/gemini-api/docs/get-started). The default model is `gemini-3.5-flash-lite`, a cost-efficient model for simple processing; the model can be changed with `GEMINI_MODEL` or in the app.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ export GEMINI_API_KEY="your_key_here"
 streamlit run app.py
 ```
 
-Get a key from [Google AI Studio](https://aistudio.google.com/apikey). Keep it in your shell environment and never commit it. `.env.example` shows the variable name without a real key.
+Get a key from [Google AI Studio](https://aistudio.google.com/apikey). Keep it in your shell environment locally, or add `GEMINI_API_KEY = "your_key_here"` to the app Secrets in Streamlit Community Cloud. Never commit the key. `.env.example` shows the variable name without a real key.
 
 The app starts with `examples/company_policy.md`. You can edit the policy in the sidebar or upload a UTF-8 `.txt` or `.md` file. Enter a customer question and select **Draft answer and check grounding**.
 
