@@ -11,7 +11,7 @@ from google.genai import types
 
 from src.grounded_checker import split_claims
 
-DEFAULT_MODEL = "gemini-4-hydrogen"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 @dataclass(frozen=True)
