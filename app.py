@@ -26,7 +26,7 @@ with st.sidebar:
             st.error("The policy file must be UTF-8 text.")
     st.caption("The policy stays in this local app and is sent to Gemini when you generate and review an answer.")
     policy = st.text_area("Company policy", value=sample_policy, height=320)
-    model = st.text_input("Gemini model", value=DEFAULT_MODEL, help="Defaults to the Gemini Hydrogen model ID. Change only if your AI Studio key supports another model.")
+    model = st.text_input("Gemini model", value=DEFAULT_MODEL, help="Defaults to Gemini 3.5 Flash-Lite for a faster response. Change only if your AI Studio key supports another model.")
 
 st.subheader("Customer question")
 question = st.text_area("What did the customer ask?", height=100, placeholder="Can I return an opened item after 20 days?")
