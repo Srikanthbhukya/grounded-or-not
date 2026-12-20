@@ -8,7 +8,7 @@ The review is a human aid, not an automatic approval system. A matching policy q
 
 The included policy is fictional. Google says Gemini API Free-tier prompts and outputs may be used to improve Google products. Do not send confidential company policies, internal documents, or personal customer data with a Free-tier key. Use public or synthetic data for this demo. See [Gemini pricing and data use](https://ai.google.dev/gemini-api/docs/pricing).
 
-The key is read from `GEMINI_API_KEY`; it is never stored in this repository or passed to browser JavaScript. Google documents this environment-variable setup in its [Gemini quick start](https://ai.google.dev/gemini-api/docs/get-started). The default model is `gemini-4-hydrogen`; the model can be changed with `GEMINI_MODEL` or in the app.
+The key is read from `GEMINI_API_KEY`; it is never stored in this repository or passed to browser JavaScript. Google documents this environment-variable setup in its [Gemini quick start](https://ai.google.dev/gemini-api/docs/get-started). The default model is `gemini-3.5-flash-lite`, a cost-efficient model for simple processing; the model can be changed with `GEMINI_MODEL` or in the app.
 
 ## Run locally
 
