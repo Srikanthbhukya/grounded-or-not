@@ -54,11 +54,12 @@ CUSTOMER QUESTION:
 </question>
 
 Return only the customer-facing answer."""
-    response = _client(api_key).models.generate_content(
-        model=model or os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
-        contents=prompt,
-        config=types.GenerateContentConfig(temperature=0.2),
-    )
+    with _client(api_key) as client:
+        response = client.models.generate_content(
+            model=model or os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
+            contents=prompt,
+            config=types.GenerateContentConfig(temperature=0.2),
+        )
     answer = (response.text or "").strip()
     if not answer:
         raise RuntimeError("Gemini returned an empty answer.")
@@ -106,15 +107,16 @@ ANSWER:
 <answer>
 {answer}
 </answer>"""
-    response = _client(api_key).models.generate_content(
-        model=model or os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0.0,
-            response_mime_type="application/json",
-            response_schema=_review_schema(),
-        ),
-    )
+    with _client(api_key) as client:
+        response = client.models.generate_content(
+            model=model or os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                temperature=0.0,
+                response_mime_type="application/json",
+                response_schema=_review_schema(),
+            ),
+        )
     try:
         payload = json.loads(response.text or "{}")
         returned = payload["claims"]
