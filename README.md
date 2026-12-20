@@ -1,28 +1,44 @@
-# Grounded or not
+# Policy-grounded support checker
 
-A small, dependency-free checker for comparing answer claims with a reference policy. It is a transparent lexical baseline: it reports `supported`, `unsupported`, or `uncertain` for each sentence, along with a term-overlap score and matching words.
+A local demo app for support teams. It accepts a policy document and customer question, asks Gemini to draft an answer using only that policy, and then asks Gemini to review every answer claim as `supported`, `contradicted`, `unsupported`, or `uncertain`. Any evidence quote that is not an exact substring of the supplied policy is rejected and downgraded to `uncertain`.
 
-## Run
+The review is a human aid, not an automatic approval system. A matching policy quote can still fail to prove the full claim. Read the answer and evidence before using them.
+
+## Data and API key
+
+The included policy is fictional. Google says Gemini API Free-tier prompts and outputs may be used to improve Google products. Do not send confidential company policies, internal documents, or personal customer data with a Free-tier key. Use public or synthetic data for this demo. See [Gemini pricing and data use](https://ai.google.dev/gemini-api/docs/pricing).
+
+The key is read from `GEMINI_API_KEY`; it is never stored in this repository or passed to browser JavaScript. Google documents this environment-variable setup in its [Gemini quick start](https://ai.google.dev/gemini-api/docs/get-started). The default model is `gemini-4-hydrogen`; the model can be changed with `GEMINI_MODEL` or in the app.
+
+## Run locally
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+export GEMINI_API_KEY="your_key_here"
+streamlit run app.py
+```
+
+Get a key from [Google AI Studio](https://aistudio.google.com/apikey). Keep it in your shell environment and never commit it. `.env.example` shows the variable name without a real key.
+
+The app starts with `examples/company_policy.md`. You can edit the policy in the sidebar or upload a UTF-8 `.txt` or `.md` file. Enter a customer question and select **Draft answer and check grounding**.
+
+## Project files
+
+- `app.py`: Streamlit interface.
+- `src/gemini_service.py`: Gemini answer generation and claim review.
+- `src/grounded_checker.py`: dependency-free lexical baseline CLI.
+- `examples/company_policy.md`: fictional policy used by the app.
+- `examples/*.txt`: small lexical-checker examples.
+- `tests/test_grounded_checker.py`: baseline checker tests.
+
+Run baseline tests with:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m src.grounded_checker --reference-file examples/reference.txt --answer-file examples/supported.txt
 ```
 
-Try the other examples by replacing `supported.txt` with `unsupported.txt` or `uncertain.txt`.
+## Known limits
 
-## Examples
-
-- `examples/supported.txt`: wording is substantially present in the reference.
-- `examples/unsupported.txt`: key details are absent.
-- `examples/uncertain.txt`: partial wording overlap earns a cautious verdict.
-
-## What it does and does not establish
-
-The score is the fraction of non-stopword claim terms found in the single reference sentence with the most overlap. At 60% or more it returns supported, below 25% unsupported, and between those values uncertain. The closest reference sentence is shown as evidence so a reviewer can inspect it.
-
-This does not understand paraphrases, scope, dates, quantities, or which evidence belongs together. Negation is not reliably interpreted. Treat the verdict as a triage hint, not proof of factual support; review the reference and claim before relying on it.
-
-## With more time
-
-I would add focused checks for numbers, scope, and contradictions, then expand the examples to cover those failure modes.
+Gemini can still misunderstand a policy or judge evidence incorrectly. The exact-quote check proves only that the quote exists in the policy, not that the quote supports the whole claim. The baseline CLI also relies on word overlap and misses paraphrases, scope, quantities, and contradictions. Keep a human reviewer in the loop.
