@@ -54,8 +54,7 @@ if run:
 
 with st.expander("How this works"):
     st.markdown(
-        "1. Gemini drafts an answer using the policy and question.\n"
-        "2. Gemini reviews each answer sentence as supported, contradicted, unsupported, or uncertain.\n"
-        "3. The app checks that every evidence quote appears exactly in the policy; missing or invalid quotes are downgraded to uncertain.\n\n"
+        "1. One Gemini request drafts the answer and reviews each answer sentence as supported, contradicted, unsupported, or uncertain.\n"
+        "2. The app checks that every evidence quote appears exactly in the policy; missing or invalid quotes are downgraded to uncertain.\n\n"
         "This is a review aid, not an automatic approval system. A matching quote may still fail to prove the whole claim."
     )
