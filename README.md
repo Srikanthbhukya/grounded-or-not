@@ -26,15 +26,15 @@ The app starts with `examples/company_policy.md`. You can edit the policy in the
 
 ## Example customer questions
 
-Try these questions against the included fictional policy. Verdicts are expected examples; Gemini may phrase its answer differently, so review the evidence quote as well.
+Try these questions against the included fictional policy.
 
-| Customer question | Expected result |
-| --- | --- |
-| “Can I return an unopened item 20 days after delivery?” | **Supported** — unopened items are returnable within 30 days. |
-| “I opened the item but changed my mind. Can I return it?” | **Contradicted** — opened items cannot be returned unless damaged or defective. |
-| “How long does a refund take after my return is inspected?” | **Supported** — SampleCo begins processing an approved refund within 7 business days; the bank may take longer. |
-| “How long will a warranty repair take?” | **Uncertain** — the sample policy does not specify repair timelines. |
-| “My shipping label was created. Can I still cancel the order?” | **Contradicted** — an order may no longer be cancelled once a shipping label has been created. |
+| Customer question |
+| --- |
+| “Can I return an unopened item 20 days after delivery?” |
+| “I opened the item but changed my mind. Can I return it?” |
+| “How long does a refund take after my return is inspected?” |
+| “How long will a warranty repair take?” |
+| “My shipping label was created. Can I still cancel the order?” |
 
 ## Project files
 
