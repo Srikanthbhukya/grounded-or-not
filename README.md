@@ -1,6 +1,6 @@
 # Policy-grounded support checker
 
-A local demo app for support teams. It accepts a policy document and customer question, asks Gemini to draft an answer using only that policy, and then asks Gemini to review every answer claim as `supported`, `contradicted`, `unsupported`, or `uncertain`. Any evidence quote that is not an exact substring of the supplied policy is rejected and downgraded to `uncertain`.
+A local demo app for support teams. It accepts a policy document and customer question, asks Gemini in one structured request to draft an answer using only that policy and review every answer claim as `supported`, `contradicted`, `unsupported`, or `uncertain`. Any evidence quote that is not an exact substring of the supplied policy is rejected and downgraded to `uncertain`.
 
 The review is a human aid, not an automatic approval system. A matching policy quote can still fail to prove the full claim. Read the answer and evidence before using them.
 
