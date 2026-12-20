@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 
 import streamlit as st
 
@@ -12,6 +13,20 @@ st.caption("Draft a customer-support answer from a policy, then review each clai
 st.warning(
     "Gemini Free-tier requests may be used by Google to improve its products. Use only fictional, public, or synthetic policies and questions here; do not enter confidential company material or personal customer data."
 )
+
+def _api_key() -> str | None:
+    key = os.getenv("GEMINI_API_KEY")
+    if key:
+        return key
+    try:
+        return st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        return None
+
+
+api_key = _api_key()
+if not api_key:
+    st.info("Set GEMINI_API_KEY in your local environment or Streamlit app secrets to enable Gemini.")
 
 sample_path = Path(__file__).parent / "examples" / "company_policy.md"
 sample_policy = sample_path.read_text(encoding="utf-8")
@@ -30,12 +45,12 @@ with st.sidebar:
 
 st.subheader("Customer question")
 question = st.text_area("What did the customer ask?", height=100, placeholder="Can I return an opened item after 20 days?")
-run = st.button("Draft answer and check grounding", type="primary", disabled=not question.strip() or not policy.strip())
+run = st.button("Draft answer and check grounding", type="primary", disabled=not question.strip() or not policy.strip() or not api_key)
 
 if run:
     with st.spinner("Gemini is drafting and reviewing the answer…"):
         try:
-            result = generate_and_review(policy, question, model=model.strip() or DEFAULT_MODEL)
+            result = generate_and_review(policy, question, api_key=api_key, model=model.strip() or DEFAULT_MODEL)
         except Exception as exc:
             st.error(f"Could not complete the Gemini request: {exc}")
         else:
